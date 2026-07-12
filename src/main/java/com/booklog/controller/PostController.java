@@ -1,0 +1,29 @@
+package com.booklog.controller;
+
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.booklog.dto.PostCreateRequest;
+import com.booklog.entity.Post;
+import com.booklog.service.PostService;
+
+@RestController
+@RequestMapping("/api/posts")
+public class PostController {
+
+    private final PostService postService;
+
+    public PostController(PostService postService) {
+        this.postService = postService;
+    }
+
+    @PostMapping
+    public Post createPost(@RequestBody PostCreateRequest request) {
+        return postService.createPost(
+                request.getBookTitle(),
+                request.getAuthor(),
+                request.getContent());
+    }
+}
