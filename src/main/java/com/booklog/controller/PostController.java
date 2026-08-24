@@ -16,6 +16,8 @@ import com.booklog.dto.PostUpdateRequest;
 import com.booklog.entity.Post;
 import com.booklog.service.PostService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/posts")
 public class PostController {
@@ -27,7 +29,7 @@ public class PostController {
     }
 
     @PostMapping
-    public Post createPost(@RequestBody PostCreateRequest request) {
+    public Post createPost(@Valid @RequestBody PostCreateRequest request) {
         return postService.createPost(
                 request.getBookTitle(),
                 request.getAuthor(),
@@ -45,7 +47,7 @@ public class PostController {
     }
 
     @PutMapping("/{id}")
-    public Post updatePost(@PathVariable Long id, @RequestBody PostUpdateRequest request) {
+    public Post updatePost(@PathVariable Long id, @Valid @RequestBody PostUpdateRequest request) {
         return postService.updatePost(
                 id,
                 request.getBookTitle(),
