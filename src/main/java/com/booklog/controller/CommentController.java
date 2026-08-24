@@ -2,6 +2,7 @@ package com.booklog.controller;
 
 import java.util.List;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,8 +29,9 @@ public class CommentController {
     @PostMapping("/api/posts/{postId}/comments")
     public CommentResponse createComment(
             @PathVariable Long postId,
+            @AuthenticationPrincipal String email,
             @Valid @RequestBody CommentCreateRequest request) {
-        Comment comment = commentService.createComment(postId, request.getContent());
+        Comment comment = commentService.createComment(postId, email, request.getContent());
         return CommentResponse.from(comment);
     }
 
@@ -41,7 +43,9 @@ public class CommentController {
     }
 
     @DeleteMapping("/api/comments/{id}")
-    public void deleteComment(@PathVariable Long id) {
-        commentService.deleteComment(id);
+    public void deleteComment(
+            @PathVariable Long id,
+            @AuthenticationPrincipal String email) {
+        commentService.deleteComment(id, email);
     }
 }

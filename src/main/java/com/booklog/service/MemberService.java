@@ -36,4 +36,9 @@ public class MemberService {
         }
         return member;
     }
+
+    public Member getByEmail(String email) {
+        return memberRepository.findByEmail(email)
+                .orElseThrow(InvalidCredentialsException::new);
+    }
 }
