@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.booklog.entity.Post;
+import com.booklog.exception.PostNotFoundException;
 import com.booklog.repository.PostRepository;
 
 @Service
@@ -28,7 +29,7 @@ public class PostService {
 
     public Post getPost(Long id) {
         return postRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("해당 기록이 없습니다. id=" + id));
+                .orElseThrow(() -> new PostNotFoundException(id));
     }
 
     @Transactional
