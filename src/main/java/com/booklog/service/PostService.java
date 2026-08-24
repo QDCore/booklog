@@ -37,4 +37,9 @@ public class PostService {
         post.update(bookTitle, author, content);
         return post;
     }
+
+    public void deletePost(Long id) {
+        Post post = getPost(id);
+        postRepository.delete(post);
+    }
 }
