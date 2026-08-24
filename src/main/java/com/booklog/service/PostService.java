@@ -1,5 +1,7 @@
 package com.booklog.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.booklog.entity.Post;
@@ -17,5 +19,9 @@ public class PostService {
     public Post createPost(String bookTitle, String author, String content) {
         Post post = new Post(bookTitle, author, content);
         return postRepository.save(post);
+    }
+
+    public List<Post> getPosts() {
+        return postRepository.findAll();
     }
 }
