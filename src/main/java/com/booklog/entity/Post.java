@@ -38,4 +38,10 @@ public class Post {
         this.author = author;
         this.content = content;
     }
+
+    public void update(String bookTitle, String author, String content) {
+        this.bookTitle = bookTitle;
+        this.author = author;
+        this.content = content;
+    }
 }

@@ -5,11 +5,13 @@ import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.booklog.dto.PostCreateRequest;
+import com.booklog.dto.PostUpdateRequest;
 import com.booklog.entity.Post;
 import com.booklog.service.PostService;
 
@@ -39,5 +41,14 @@ public class PostController {
     @GetMapping("/{id}")
     public Post getPost(@PathVariable Long id) {
         return postService.getPost(id);
+    }
+
+    @PutMapping("/{id}")
+    public Post updatePost(@PathVariable Long id, @RequestBody PostUpdateRequest request) {
+        return postService.updatePost(
+                id,
+                request.getBookTitle(),
+                request.getAuthor(),
+                request.getContent());
     }
 }

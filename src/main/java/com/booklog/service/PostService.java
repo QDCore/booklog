@@ -3,6 +3,7 @@ package com.booklog.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.booklog.entity.Post;
 import com.booklog.repository.PostRepository;
@@ -28,5 +29,12 @@ public class PostService {
     public Post getPost(Long id) {
         return postRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("해당 기록이 없습니다. id=" + id));
+    }
+
+    @Transactional
+    public Post updatePost(Long id, String bookTitle, String author, String content) {
+        Post post = getPost(id);
+        post.update(bookTitle, author, content);
+        return post;
     }
 }
